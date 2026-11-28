@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1 - Lesson 1: Propositions (Toán Tiếng Anh 10)</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #dbeafe;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --active-btn: #ea580c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    /* Thanh điều khiển giọng đọc cố định trên cùng */
+    .voice-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .voice-bar-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accent-group {
+      display: inline-flex;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid #334155;
+    }
+
+    .accent-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .accent-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .speed-select, .stop-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .stop-btn {
+      background: #dc2626;
+      border-color: #dc2626;
+      font-weight: 600;
+    }
+
+    .stop-btn:hover {
+      background: #b91c1c;
+    }
+
+    /* Nội dung chính */
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    header.lesson-header {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    header.lesson-header h1 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    header.lesson-header h2 {
+      color: var(--accent);
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .goal-item {
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    section.card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    section.card h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    /* Bảng từ vựng & ký hiệu */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    .term-cell {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1.05rem;
+    }
+
+    .vi-cell {
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .math-notation {
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .overline {
+      text-decoration: overline;
+    }
+
+    /* Nút loa */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .speak-btn.playing {
+      background: var(--active-btn);
+      color: #fff;
+      border-color: var(--active-btn);
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Danh sách mẫu câu & bài tập */
+    .expr-list {
+      list-style: none;
+    }
+
+    .expr-list li {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .expr-list li:last-child {
+      border-bottom: none;
+    }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+
+    .example-block, .exercise-block {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #fcfdfe;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .solution-text {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      color: #334155;
+    }
+
+    @media (max-width: 640px) {
+      .voice-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      th, td {
+        padding: 8px;
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh điều khiển giọng đọc -->
+  <div class="voice-bar">
+    <div class="voice-bar-title">
+      🔊 Math English Audio — Lesson 1: Propositions
+    </div>
+    <div class="controls">
+      <div class="accent-group" role="group" aria-label="Chọn giọng đọc">
+        <button class="accent-btn active" id="btn-US" onclick="setAccent('en-US')">🇺🇸 Anh - Mỹ (US)</button>
+        <button class="accent-btn" id="btn-GB" onclick="setAccent('en-GB')">🇬🇧 Anh - Anh (UK)</button>
+      </div>
+      <select class="speed-select" id="rateSelect" title="Tốc độ đọc">
+        <option value="0.75">Tốc độ: 0.75x (Chậm)</option>
+        <option value="0.95" selected>Tốc độ: 1.0x (Chuẩn)</option>
+        <option value="1.15">Tốc độ: 1.15x (Nhanh)</option>
+      </select>
+      <button class="stop-btn" onclick="stopSpeech()">⏹ Dừng</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Header & Mục tiêu bài học -->
+    <header class="lesson-header">
+      <h1>CHAPTER 1. PROPOSITIONS AND SETS</h1>
+      <h2>LESSON 1. PROPOSITIONS</h2>
+
+      <div class="goal-item">
+        <div>
+          <strong>Learning goals:</strong> Recognize propositions; determine simple truth values; negate quantified statements; distinguish an implication from its converse; identify necessary and sufficient conditions.
+        </div>
+        <button class="speak-btn" data-speak="Learning goals: Recognize propositions; determine simple truth values; negate quantified statements; distinguish an implication from its converse; identify necessary and sufficient conditions.">🔊 Nghe</button>
+      </div>
+
+      <div class="goal-item">
+        <div>
+          <strong>English goals and prerequisites:</strong> Use “for every”, “there exists”, “if … then”, and “if and only if”. Review basic divisibility and properties of shapes.
+        </div>
+        <button class="speak-btn" data-speak="English goals and prerequisites: Use for every, there exists, if then, and if and only if. Review basic divisibility and properties of shapes.">🔊 Nghe</button>
+      </div>
+
+      <div class="goal-item">
+        <div>
+          <strong>Language frame:</strong> “The statement is false because …” Start by completing the sentence with a diagram or a numerical example. Then explain one step independently.
+        </div>
+        <button class="speak-btn" data-speak="Language frame: The statement is false because... Start by completing the sentence with a diagram or a numerical example. Then explain one step independently.">🔊 Nghe</button>
+      </div>
+    </header>
+
+    <!-- 1. Key vocabulary -->
+    <section class="card">
+      <h3>1. Key Vocabulary (Table 1.1)</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">English</th>
+              <th style="width: 20%;">Vietnamese</th>
+              <th style="width: 56%;">Example sentence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">proposition</span>
+                  <button class="speak-btn" data-speak="proposition">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">mệnh đề</td>
+              <td>
+                <div class="flex-row">
+                  <span>Determine whether each proposition is true or false.</span>
+                  <button class="speak-btn" data-speak="Determine whether each proposition is true or false.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">negation</span>
+                  <button class="speak-btn" data-speak="negation">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">mệnh đề phủ định</td>
+              <td>
+                <div class="flex-row">
+                  <span>Write the negation of the given proposition.</span>
+                  <button class="speak-btn" data-speak="Write the negation of the given proposition.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">implication</span>
+                  <button class="speak-btn" data-speak="implication">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">mệnh đề kéo theo</td>
+              <td>
+                <div class="flex-row">
+                  <span>The statement “If <em>x</em> is divisible by 4, then <em>x</em> is even” is an implication.</span>
+                  <button class="speak-btn" data-speak="The statement: If x is divisible by 4, then x is even, is an implication.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">converse</span>
+                  <button class="speak-btn" data-speak="converse">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">mệnh đề đảo</td>
+              <td>
+                <div class="flex-row">
+                  <span>The converse of a true implication is not necessarily true.</span>
+                  <button class="speak-btn" data-speak="The converse of a true implication is not necessarily true.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">equivalent</span>
+                  <button class="speak-btn" data-speak="equivalent">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tương đương</td>
+              <td>
+                <div class="flex-row">
+                  <span>Show that the two propositions are equivalent.</span>
+                  <button class="speak-btn" data-speak="Show that the two propositions are equivalent.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">necessary condition</span>
+                  <button class="speak-btn" data-speak="necessary condition">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">điều kiện cần</td>
+              <td>
+                <div class="flex-row">
+                  <span>Being divisible by 6 is a necessary condition for an integer to be divisible by 12.</span>
+                  <button class="speak-btn" data-speak="Being divisible by 6 is a necessary condition for an integer to be divisible by 12.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">sufficient condition</span>
+                  <button class="speak-btn" data-speak="sufficient condition">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">điều kiện đủ</td>
+              <td>
+                <div class="flex-row">
+                  <span>Being divisible by 12 is a sufficient condition for an integer to be divisible by 6.</span>
+                  <button class="speak-btn" data-speak="Being divisible by 12 is a sufficient condition for an integer to be divisible by 6.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">necessary and sufficient condition</span>
+                  <button class="speak-btn" data-speak="necessary and sufficient condition">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">điều kiện cần và đủ</td>
+              <td>
+                <div class="flex-row">
+                  <span>Being divisible by 6 is a necessary and sufficient condition for an integer to be divisible by both 2 and 3.</span>
+                  <button class="speak-btn" data-speak="Being divisible by 6 is a necessary and sufficient condition for an integer to be divisible by both 2 and 3.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">open proposition</span>
+                  <button class="speak-btn" data-speak="open proposition">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">mệnh đề chứa biến</td>
+              <td>
+                <div class="flex-row">
+                  <span>“<em>x</em> + 2 is a perfect square” is an open statement because its truth value depends on <em>x</em>.</span>
+                  <button class="speak-btn" data-speak="x plus 2 is a perfect square, is an open statement because its truth value depends on x.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">truth value</span>
+                  <button class="speak-btn" data-speak="truth value">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tính đúng sai</td>
+              <td>
+                <div class="flex-row">
+                  <span>Determine the truth value of each proposition.</span>
+                  <button class="speak-btn" data-speak="Determine the truth value of each proposition.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">quantifier</span>
+                  <button class="speak-btn" data-speak="quantifier">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">lượng từ</td>
+              <td>
+                <div class="flex-row">
+                  <span>The symbols ∀ (“for every”) and ∃ (“there exists”) are quantifiers.</span>
+                  <button class="speak-btn" data-speak="The symbols for every, and there exists, are quantifiers.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Table 1.2 Notation -->
+    <section class="card">
+      <h3>Mathematical Notation (Table 1.2)</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%; text-align: center;">Notation</th>
+              <th style="width: 70%;">Read as</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="math-notation"><span class="overline">P</span></td>
+              <td>
+                <div class="flex-row">
+                  <span>not <em>P</em>; the negation of <em>P</em></span>
+                  <button class="speak-btn" data-speak="not P; the negation of P">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation">P ⇒ Q</td>
+              <td>
+                <div class="flex-row">
+                  <span><em>P</em> implies <em>Q</em>; if <em>P</em>, then <em>Q</em></span>
+                  <button class="speak-btn" data-speak="P implies Q; if P, then Q">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation">P ⇔ Q</td>
+              <td>
+                <div class="flex-row">
+                  <span><em>P</em> if and only if <em>Q</em></span>
+                  <button class="speak-btn" data-speak="P if and only if Q">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation">∀x ∈ X, P(x)</td>
+              <td>
+                <div class="flex-row">
+                  <span>for every <em>x</em> in <em>X</em>, <em>P</em>(<em>x</em>)</span>
+                  <button class="speak-btn" data-speak="for every x in X, P of x">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation">∃x ∈ X, P(x)</td>
+              <td>
+                <div class="flex-row">
+                  <span>there exists <em>x</em> in <em>X</em> such that <em>P</em>(<em>x</em>)</span>
+                  <button class="speak-btn" data-speak="there exists x in X such that P of x">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Useful mathematical expressions & Quantifier rules -->
+    <section class="card">
+      <h3>Useful Mathematical Expressions</h3>
+      <ul class="expr-list">
+        <li>
+          <span>A proposition is a statement that is either true or false, but not both.</span>
+          <button class="speak-btn" data-speak="A proposition is a statement that is either true or false, but not both.">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>This sentence is not a proposition because it is a question (a command).</span>
+          <button class="speak-btn" data-speak="This sentence is not a proposition because it is a question, or a command.">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>State the negation of the proposition.</span>
+          <button class="speak-btn" data-speak="State the negation of the proposition.">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>Write the converse of the proposition.</span>
+          <button class="speak-btn" data-speak="Write the converse of the proposition.">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>“<em>P</em> if and only if <em>Q</em>” means that <em>P</em> and <em>Q</em> are equivalent.</span>
+          <button class="speak-btn" data-speak="P if and only if Q, means that P and Q are equivalent.">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>The proposition “If <em>P</em>, then <em>Q</em>” is called an implication and is denoted by <em>P</em> ⇒ <em>Q</em>.</span>
+          <button class="speak-btn" data-speak="The proposition: If P, then Q, is called an implication and is denoted by P implies Q.">🔊 Nghe</button>
+        </li>
+      </ul>
+
+      <div class="note-box">
+        <div class="flex-row">
+          <div>
+            <strong>Conditions and quantifiers:</strong> “<em>P</em> is sufficient for <em>Q</em>” means <em>P</em> ⇒ <em>Q</em>. “<em>Q</em> is necessary for <em>P</em>” expresses the same implication. The converse <em>Q</em> ⇒ <em>P</em> reverses the implication and may have a different truth value. To negate “for every”, use “there exists … not”; to negate “there exists”, use “for every … not”. Always state the set (domain) of the variable.
+          </div>
+          <button class="speak-btn" data-speak="Conditions and quantifiers. P is sufficient for Q means P implies Q. Q is necessary for P expresses the same implication. The converse Q implies P reverses the implication and may have a different truth value. To negate for every, use there exists, not; to negate there exists, use for every, not. Always state the domain of the variable.">🔊 Nghe đoạn</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Worked examples -->
+    <section class="card">
+      <h3>2. Worked Examples</h3>
+
+      <div class="example-block">
+        <div class="flex-row">
+          <div class="example-title">Example 1. Determine whether each proposition is true or false.</div>
+          <button class="speak-btn" data-speak="Example 1. Determine whether each proposition is true or false. a) Every prime number is odd. b) If an integer is divisible by 6, then it is divisible by 3.">🔊 Nghe đề</button>
+        </div>
+        <p>a) Every prime number is odd.<br>b) If an integer is divisible by 6, then it is divisible by 3.</p>
+        <div class="solution-text flex-row">
+          <div>
+            <strong>Solution:</strong><br>
+            a) The proposition is false because 2 is a prime number but is not odd.<br>
+            b) The proposition is true. Any integer divisible by 6 can be written as 6<em>k</em>, where <em>k</em> ∈ ℤ. Since 6<em>k</em> = 3(2<em>k</em>), the integer is also divisible by 3.
+          </div>
+          <button class="speak-btn" data-speak="Solution. a) The proposition is false because 2 is a prime number but is not odd. b) The proposition is true. Any integer divisible by 6 can be written as 6 k, where k is an integer. Since 6 k equals 3 times 2 k, the integer is also divisible by 3.">🔊 Nghe giải</button>
+        </div>
+      </div>
+
+      <div class="example-block">
+        <div class="flex-row">
+          <div class="example-title">Example 2. Write the negation of the proposition “All students in the class passed the test.”</div>
+          <button class="speak-btn" data-speak="Example 2. Write the negation of the proposition: All students in the class passed the test.">🔊 Nghe đề</button>
+        </div>
+        <div class="solution-text flex-row">
+          <div>
+            <strong>Solution:</strong> The negation is “At least one student in the class did not pass the test.” Note that “No student passed the test” is <strong>not</strong> the negation.
+          </div>
+          <button class="speak-btn" data-speak="Solution. The negation is: At least one student in the class did not pass the test. Note that: No student passed the test, is not the negation.">🔊 Nghe giải</button>
+        </div>
+      </div>
+
+      <div class="example-block">
+        <div class="flex-row">
+          <div class="example-title">Example 3. Let <em>P</em>: “Quadrilateral <em>ABCD</em> is a square” and <em>Q</em>: “Quadrilateral <em>ABCD</em> is a rhombus.” Write <em>P</em> ⇒ <em>Q</em> and its converse, and decide whether each is true.</div>
+          <button class="speak-btn" data-speak="Example 3. Let P: Quadrilateral A B C D is a square, and Q: Quadrilateral A B C D is a rhombus. Write P implies Q and its converse, and decide whether each is true.">🔊 Nghe đề</button>
+        </div>
+        <div class="solution-text flex-row">
+          <div>
+            <strong>Solution:</strong> <em>P</em> ⇒ <em>Q</em>: “If <em>ABCD</em> is a square, then <em>ABCD</em> is a rhombus.” This is true because a square has four equal sides. The converse <em>Q</em> ⇒ <em>P</em>: “If <em>ABCD</em> is a rhombus, then <em>ABCD</em> is a square.” This is false; a rhombus with an angle of 60° is a counterexample. Hence being a square is a sufficient (but not necessary) condition for being a rhombus.
+          </div>
+          <button class="speak-btn" data-speak="Solution. P implies Q: If A B C D is a square, then A B C D is a rhombus. This is true because a square has four equal sides. The converse Q implies P: If A B C D is a rhombus, then A B C D is a square. This is false; a rhombus with an angle of 60 degrees is a counterexample. Hence being a square is a sufficient, but not necessary, condition for being a rhombus.">🔊 Nghe giải</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Worksheet -->
+    <section class="card">
+      <h3>3. Worksheet</h3>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 1.</strong> Which of the following sentences are propositions? For each proposition, state whether it is true or false.<br>
+          a) Every integer divisible by 4 is even.<br>
+          b) Which school do you attend?<br>
+          c) Pay attention, please!
+        </div>
+        <button class="speak-btn" data-speak="Exercise 1. Which of the following sentences are propositions? For each proposition, state whether it is true or false. a) Every integer divisible by 4 is even. b) Which school do you attend? c) Pay attention, please!">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 2.</strong> Determine whether each of the following propositions is true or false.<br>
+          a) Every square is a rectangle.<br>
+          b) 15 is a prime number.<br>
+          c) The equation 2<em>x</em><sup>2</sup> + 3<em>x</em> + 1 = 0 has a real solution.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 2. Determine whether each of the following propositions is true or false. a) Every square is a rectangle. b) 15 is a prime number. c) The equation 2 x squared plus 3 x plus 1 equals 0 has a real solution.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 3.</strong> State the converse of each of the following propositions and decide whether the converse is true.<br>
+          a) If a natural number <em>n</em> has 5 as its last digit, then <em>n</em> is divisible by 5.<br>
+          b) If quadrilateral <em>ABCD</em> is a rectangle, then its diagonals are equal in length.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 3. State the converse of each of the following propositions and decide whether the converse is true. a) If a natural number n has 5 as its last digit, then n is divisible by 5. b) If quadrilateral A B C D is a rectangle, then its diagonals are equal in length.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 4.</strong> Rewrite each statement using the symbol ∀ or ∃. Then determine whether it is true, using ℕ = {0, 1, 2, …}.<br>
+          a) Every natural number has a square greater than 0.<br>
+          b) There exists a real number that equals 0 when added to itself.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 4. Rewrite each statement using the symbol for every, or there exists. Then determine whether it is true, using the set of natural numbers 0, 1, 2, and so on. a) Every natural number has a square greater than 0. b) There exists a real number that equals 0 when added to itself.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 5.</strong> Let <em>P</em>: “an integer is divisible by 12” and <em>Q</em>: “the integer is divisible by 6”. State a sufficient condition for <em>Q</em> and a necessary condition for <em>P</em>. Is the converse of <em>P</em> ⇒ <em>Q</em> true? Explain using a counterexample.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 5. Let P: an integer is divisible by 12, and Q: the integer is divisible by 6. State a sufficient condition for Q and a necessary condition for P. Is the converse of P implies Q true? Explain using a counterexample.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 6.</strong> Write the negation of “There exists a real number <em>x</em> such that <em>x</em><sup>2</sup> = −1.” State whether the original statement and its negation are true.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 6. Write the negation of: There exists a real number x such that x squared equals negative 1. State whether the original statement and its negation are true.">🔊 Nghe</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentAccent = 'en-US';
+    let availableVoices = [];
+    let currentButton = null;
+
+    function loadVoices() {
+      availableVoices = window.speechSynthesis.getVoices();
+    }
+
+    loadVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setAccent(accent) {
+      currentAccent = accent;
+      document.getElementById('btn-US').classList.toggle('active', accent === 'en-US');
+      document.getElementById('btn-GB').classList.toggle('active', accent === 'en-GB');
+      stopSpeech();
+    }
+
+    function getBestVoice(lang) {
+      if (!availableVoices.length) loadVoices();
+      // Ưu tiên giọng Google hoặc giọng bản xứ tự nhiên đúng vùng (en-US hoặc en-GB)
+      const exactMatches = availableVoices.filter(v => v.lang.replace('_', '-') === lang);
+      const preferred = exactMatches.find(v =>
+        v.name.includes('Google') ||
+        v.name.includes('Natural') ||
+        v.name.includes('Daniel') ||
+        v.name.includes('Samantha') ||
+        v.name.includes('Microsoft')
+      );
+      return preferred || exactMatches[0] || availableVoices.find(v => v.lang.startsWith('en'));
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      if (currentButton) {
+        currentButton.classList.remove('playing');
+        currentButton = null;
+      }
+    }
+
+    function speakText(text, btn) {
+      stopSpeech();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = currentAccent;
+      utterance.rate = parseFloat(document.getElementById('rateSelect').value) || 0.95;
+
+      const selectedVoice = getBestVoice(currentAccent);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+
+      if (btn) {
+        currentButton = btn;
+        btn.classList.add('playing');
+      }
+
+      utterance.onend = () => {
+        if (currentButton) {
+          currentButton.classList.remove('playing');
+          currentButton = null;
+        }
+      };
+
+      utterance.onerror = () => {
+        if (currentButton) {
+          currentButton.classList.remove('playing');
+          currentButton = null;
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Gắn sự kiện cho tất cả các nút loa
+    document.querySelectorAll('.speak-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-speak');
+        speakText(text, btn);
+      });
+    });
+  </script>
+</body>
+</html>

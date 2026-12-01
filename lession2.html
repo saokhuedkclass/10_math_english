@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1 - Lesson 2: Sets and Set Operations</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #dbeafe;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --active-btn: #ea580c;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    /* Thanh điều khiển giọng đọc cố định trên cùng */
+    .voice-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .voice-bar-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accent-group {
+      display: inline-flex;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid #334155;
+    }
+
+    .accent-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .accent-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .speed-select, .stop-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .stop-btn {
+      background: #dc2626;
+      border-color: #dc2626;
+      font-weight: 600;
+    }
+
+    .stop-btn:hover {
+      background: #b91c1c;
+    }
+
+    /* Nội dung chính */
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    header.lesson-header {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    header.lesson-header h1 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    header.lesson-header h2 {
+      color: var(--accent);
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .goal-item {
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    section.card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    section.card h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    /* Bảng từ vựng & ký hiệu */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    .term-cell {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1.05rem;
+    }
+
+    .vi-cell {
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .math-notation {
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      font-size: 0.92em;
+      margin: 0 2px;
+    }
+
+    .frac-num {
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px 1px;
+    }
+
+    .frac-den {
+      padding: 1px 3px 0;
+    }
+
+    /* Nút loa */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .speak-btn.playing {
+      background: var(--active-btn);
+      color: #fff;
+      border-color: var(--active-btn);
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Danh sách mẫu câu & bài tập */
+    .expr-list {
+      list-style: none;
+    }
+
+    .expr-list li {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .expr-list li:last-child {
+      border-bottom: none;
+    }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+
+    .example-block, .exercise-block {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #fcfdfe;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .solution-text {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      color: #334155;
+    }
+
+    @media (max-width: 640px) {
+      .voice-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      th, td {
+        padding: 8px;
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh điều khiển giọng đọc -->
+  <div class="voice-bar">
+    <div class="voice-bar-title">
+      🔊 Math English Audio — Lesson 2: Sets and Set Operations
+    </div>
+    <div class="controls">
+      <div class="accent-group" role="group" aria-label="Chọn giọng đọc">
+        <button class="accent-btn active" id="btn-US" onclick="setAccent('en-US')">🇺🇸 Anh - Mỹ (US)</button>
+        <button class="accent-btn" id="btn-GB" onclick="setAccent('en-GB')">🇬🇧 Anh - Anh (UK)</button>
+      </div>
+      <select class="speed-select" id="rateSelect" title="Tốc độ đọc">
+        <option value="0.75">Tốc độ: 0.75x (Chậm)</option>
+        <option value="0.95" selected>Tốc độ: 1.0x (Chuẩn)</option>
+        <option value="1.15">Tốc độ: 1.15x (Nhanh)</option>
+      </select>
+      <button class="stop-btn" onclick="stopSpeech()">⏹ Dừng</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Header & Mục tiêu bài học -->
+    <header class="lesson-header">
+      <h1>LESSON 2. SETS AND SET OPERATIONS</h1>
+
+      <div class="goal-item">
+        <div>
+          <strong>Learning goals:</strong> Distinguish elements and subsets; find unions, intersections, differences, and complements; interpret Venn diagrams and intervals.
+        </div>
+        <button class="speak-btn" data-speak="Learning goals: Distinguish elements and subsets; find unions, intersections, differences, and complements; interpret Venn diagrams and intervals.">🔊 Nghe</button>
+      </div>
+
+      <div class="goal-item">
+        <div>
+          <strong>English goals and prerequisites:</strong> Read membership and inclusion symbols and describe a set in words. Review number sets and inequalities on a number line.
+        </div>
+        <button class="speak-btn" data-speak="English goals and prerequisites: Read membership and inclusion symbols and describe a set in words. Review number sets and inequalities on a number line.">🔊 Nghe</button>
+      </div>
+
+      <div class="goal-item">
+        <div>
+          <strong>Language frame:</strong> “An element belongs to …; a subset is contained in …” Start by completing the sentence with a diagram or a numerical example. Then explain one step independently.
+        </div>
+        <button class="speak-btn" data-speak="Language frame: An element belongs to ...; a subset is contained in ... Start by completing the sentence with a diagram or a numerical example. Then explain one step independently.">🔊 Nghe</button>
+      </div>
+    </header>
+
+    <!-- 1. Key vocabulary -->
+    <section class="card">
+      <h3>1. Key Vocabulary (Table 2.1)</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">English</th>
+              <th style="width: 22%;">Vietnamese</th>
+              <th style="width: 54%;">Example sentence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">set</span>
+                  <button class="speak-btn" data-speak="set">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tập hợp</td>
+              <td>
+                <div class="flex-row">
+                  <span>Let <em>A</em> be the set of prime numbers less than 20.</span>
+                  <button class="speak-btn" data-speak="Let A be the set of prime numbers less than 20.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">element</span>
+                  <button class="speak-btn" data-speak="element">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">phần tử</td>
+              <td>
+                <div class="flex-row">
+                  <span>The number 5 is an element of the set <em>A</em>.</span>
+                  <button class="speak-btn" data-speak="The number 5 is an element of the set A.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">number of elements (cardinality)</span>
+                  <button class="speak-btn" data-speak="number of elements, cardinality">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">số phần tử</td>
+              <td>
+                <div class="flex-row">
+                  <span>The set <em>A</em> of prime numbers less than 20 has 8 elements.</span>
+                  <button class="speak-btn" data-speak="The set A of prime numbers less than 20 has 8 elements.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">belong to / be an element of</span>
+                  <button class="speak-btn" data-speak="belong to, or be an element of">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">thuộc</td>
+              <td>
+                <div class="flex-row">
+                  <span>The number 3 belongs to the set of odd numbers.</span>
+                  <button class="speak-btn" data-speak="The number 3 belongs to the set of odd numbers.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">not belong to / not be an element of</span>
+                  <button class="speak-btn" data-speak="not belong to, or not be an element of">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">không thuộc</td>
+              <td>
+                <div class="flex-row">
+                  <span>The number 6 is not an element of the set of prime numbers.</span>
+                  <button class="speak-btn" data-speak="The number 6 is not an element of the set of prime numbers.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">subset</span>
+                  <button class="speak-btn" data-speak="subset">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tập con</td>
+              <td>
+                <div class="flex-row">
+                  <span>Every element of a subset of <em>B</em> is also an element of <em>B</em>; equality is allowed.</span>
+                  <button class="speak-btn" data-speak="Every element of a subset of B is also an element of B; equality is allowed.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">proper subset</span>
+                  <button class="speak-btn" data-speak="proper subset">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tập con thực sự</td>
+              <td>
+                <div class="flex-row">
+                  <span>A proper subset of <em>B</em> is contained in <em>B</em> and is different from <em>B</em>.</span>
+                  <button class="speak-btn" data-speak="A proper subset of B is contained in B and is different from B.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">empty set</span>
+                  <button class="speak-btn" data-speak="empty set">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tập rỗng</td>
+              <td>
+                <div class="flex-row">
+                  <span>The empty set contains no elements.</span>
+                  <button class="speak-btn" data-speak="The empty set contains no elements.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">equal sets</span>
+                  <button class="speak-btn" data-speak="equal sets">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">hai tập hợp bằng nhau</td>
+              <td>
+                <div class="flex-row">
+                  <span>Two sets are equal if they contain exactly the same elements.</span>
+                  <button class="speak-btn" data-speak="Two sets are equal if they contain exactly the same elements.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">set of natural numbers</span>
+                  <button class="speak-btn" data-speak="set of natural numbers">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tập số tự nhiên</td>
+              <td>
+                <div class="flex-row">
+                  <span>Let ℕ denote the set of natural numbers.</span>
+                  <button class="speak-btn" data-speak="Let N denote the set of natural numbers.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">set of integers</span>
+                  <button class="speak-btn" data-speak="set of integers">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tập số nguyên</td>
+              <td>
+                <div class="flex-row">
+                  <span>Every natural number is an element of the set of integers ℤ.</span>
+                  <button class="speak-btn" data-speak="Every natural number is an element of the set of integers Z.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">set of rational numbers</span>
+                  <button class="speak-btn" data-speak="set of rational numbers">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tập số hữu tỉ</td>
+              <td>
+                <div class="flex-row">
+                  <span>The fraction <span class="frac"><span class="frac-num">7</span><span class="frac-den">2</span></span> belongs to the set of rational numbers ℚ.</span>
+                  <button class="speak-btn" data-speak="The fraction seven halves belongs to the set of rational numbers Q.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">set of real numbers</span>
+                  <button class="speak-btn" data-speak="set of real numbers">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">tập số thực</td>
+              <td>
+                <div class="flex-row">
+                  <span>Every rational number is an element of the set of real numbers ℝ.</span>
+                  <button class="speak-btn" data-speak="Every rational number is an element of the set of real numbers R.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">union</span>
+                  <button class="speak-btn" data-speak="union">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">hợp</td>
+              <td>
+                <div class="flex-row">
+                  <span>Find the union of the sets <em>A</em> and <em>B</em>.</span>
+                  <button class="speak-btn" data-speak="Find the union of the sets A and B.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">intersection</span>
+                  <button class="speak-btn" data-speak="intersection">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">giao</td>
+              <td>
+                <div class="flex-row">
+                  <span>Determine the intersection of the given sets.</span>
+                  <button class="speak-btn" data-speak="Determine the intersection of the given sets.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">set difference</span>
+                  <button class="speak-btn" data-speak="set difference">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">hiệu</td>
+              <td>
+                <div class="flex-row">
+                  <span>Find the set difference <em>A</em> \ <em>B</em>.</span>
+                  <button class="speak-btn" data-speak="Find the set difference A minus B.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">complement of <em>T</em> in <em>S</em></span>
+                  <button class="speak-btn" data-speak="complement of T in S">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">phần bù của <em>T</em> trong <em>S</em></td>
+              <td>
+                <div class="flex-row">
+                  <span>Find the complement of <em>T</em> in <em>S</em>.</span>
+                  <button class="speak-btn" data-speak="Find the complement of T in S.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">Venn diagram</span>
+                  <button class="speak-btn" data-speak="Venn diagram">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">biểu đồ Ven</td>
+              <td>
+                <div class="flex-row">
+                  <span>Represent the sets using a Venn diagram.</span>
+                  <button class="speak-btn" data-speak="Represent the sets using a Venn diagram.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex-row">
+                  <span class="term-cell">interval</span>
+                  <button class="speak-btn" data-speak="interval">🔊 Từ</button>
+                </div>
+              </td>
+              <td class="vi-cell">khoảng, đoạn, nửa khoảng</td>
+              <td>
+                <div class="flex-row">
+                  <span>The interval [−2, 3) contains −2 but not 3.</span>
+                  <button class="speak-btn" data-speak="The interval from negative 2 to 3, closed at negative 2 and open at 3, contains negative 2 but not 3.">🔊 Câu</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Table 2.2 Notation -->
+    <section class="card">
+      <h3>Mathematical Notation (Table 2.2)</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%; text-align: center;">Notation</th>
+              <th style="width: 66%;">Read as</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="math-notation"><em>a</em> ∈ <em>A</em> / <em>a</em> ∉ <em>A</em></td>
+              <td>
+                <div class="flex-row">
+                  <span><em>a</em> belongs to <em>A</em> / <em>a</em> does not belong to <em>A</em></span>
+                  <button class="speak-btn" data-speak="a belongs to A; a does not belong to A">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation"><em>A</em> ⊆ <em>B</em> / <em>A</em> ⊂ <em>B</em></td>
+              <td>
+                <div class="flex-row">
+                  <span><em>A</em> is a subset of <em>B</em> / <em>A</em> is a proper subset of <em>B</em></span>
+                  <button class="speak-btn" data-speak="A is a subset of B; A is a proper subset of B">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation"><em>A</em> ∪ <em>B</em>, <em>A</em> ∩ <em>B</em>, <em>A</em> \ <em>B</em></td>
+              <td>
+                <div class="flex-row">
+                  <span><em>A</em> union <em>B</em>, <em>A</em> intersect <em>B</em>, <em>A</em> minus <em>B</em></span>
+                  <button class="speak-btn" data-speak="A union B, A intersect B, A minus B">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation">C<sub><em>U</em></sub><em>A</em></td>
+              <td>
+                <div class="flex-row">
+                  <span>the complement of <em>A</em> in <em>U</em></span>
+                  <button class="speak-btn" data-speak="the complement of A in U">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation">∅</td>
+              <td>
+                <div class="flex-row">
+                  <span>the empty set</span>
+                  <button class="speak-btn" data-speak="the empty set">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="math-notation">{<em>x</em> ∈ ℝ | <em>x</em> &gt; 1}</td>
+              <td>
+                <div class="flex-row">
+                  <span>the set of real numbers <em>x</em> such that <em>x</em> is greater than 1</span>
+                  <button class="speak-btn" data-speak="the set of real numbers x such that x is greater than 1">🔊 Nghe</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Useful mathematical expressions & Set notation -->
+    <section class="card">
+      <h3>Useful Mathematical Expressions</h3>
+      <ul class="expr-list">
+        <li>
+          <span>The objects in a set are called its elements.</span>
+          <button class="speak-btn" data-speak="The objects in a set are called its elements.">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>We can describe a set by listing its elements or by a characteristic property.</span>
+          <button class="speak-btn" data-speak="We can describe a set by listing its elements or by a characteristic property.">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>Is 3 an element of <em>A</em>? Does 5 belong to <em>B</em>?</span>
+          <button class="speak-btn" data-speak="Is 3 an element of A? Does 5 belong to B?">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>Find the union (intersection) of <em>A</em> and <em>B</em>.</span>
+          <button class="speak-btn" data-speak="Find the union or intersection of A and B.">🔊 Nghe</button>
+        </li>
+        <li>
+          <span>Determine whether one set is a subset of another.</span>
+          <button class="speak-btn" data-speak="Determine whether one set is a subset of another.">🔊 Nghe</button>
+        </li>
+      </ul>
+
+      <div class="note-box">
+        <div class="flex-row">
+          <div>
+            <strong>Set notation:</strong> An element belongs to a set, whereas a subset is itself a set. The relation <em>A</em> ⊆ <em>B</em> allows equality; <em>A</em> ⊂ <em>B</em> requires <em>A</em> ≠ <em>B</em>. The complement C<sub><em>U</em></sub><em>A</em> = <em>U</em> \ <em>A</em> must be taken relative to a specified universal set <em>U</em> with <em>A</em> ⊆ <em>U</em>.
+          </div>
+          <button class="speak-btn" data-speak="Set notation. An element belongs to a set, whereas a subset is itself a set. The relation A is a subset of B allows equality; A is a proper subset of B requires A not equal to B. The complement of A in U equals U minus A, and must be taken relative to a specified universal set U with A a subset of U.">🔊 Nghe đoạn</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Worked examples -->
+    <section class="card">
+      <h3>2. Worked Examples</h3>
+
+      <div class="example-block">
+        <div class="flex-row">
+          <div class="example-title">Example 1. Let <em>A</em> = {1, 2, 3, 5} and <em>B</em> = {2, 4, 5, 6}. Find <em>A</em> ∪ <em>B</em>, <em>A</em> ∩ <em>B</em>, and <em>A</em> \ <em>B</em>.</div>
+          <button class="speak-btn" data-speak="Example 1. Let A equal the set 1, 2, 3, 5, and B equal the set 2, 4, 5, 6. Find A union B, A intersect B, and A minus B.">🔊 Nghe đề</button>
+        </div>
+        <div class="solution-text flex-row">
+          <div>
+            <strong>Solution:</strong> The union contains all elements that belong to <em>A</em>, to <em>B</em>, or to both. Therefore, <em>A</em> ∪ <em>B</em> = {1, 2, 3, 4, 5, 6}. The intersection contains the elements common to both sets, so <em>A</em> ∩ <em>B</em> = {2, 5}. The difference contains the elements of <em>A</em> that are not in <em>B</em>, so <em>A</em> \ <em>B</em> = {1, 3}.
+          </div>
+          <button class="speak-btn" data-speak="Solution. The union contains all elements that belong to A, to B, or to both. Therefore, A union B equals the set 1, 2, 3, 4, 5, 6. The intersection contains the elements common to both sets, so A intersect B equals the set 2, 5. The difference contains the elements of A that are not in B, so A minus B equals the set 1, 3.">🔊 Nghe giải</button>
+        </div>
+      </div>
+
+      <div class="example-block">
+        <div class="flex-row">
+          <div class="example-title">Example 2. Determine whether the set <em>A</em> = {<em>x</em> ∈ ℕ | <em>x</em><sup>2</sup> − 6 = 0} is empty.</div>
+          <button class="speak-btn" data-speak="Example 2. Determine whether the set A of natural numbers x such that x squared minus 6 equals 0 is empty.">🔊 Nghe đề</button>
+        </div>
+        <div class="solution-text flex-row">
+          <div>
+            <strong>Solution:</strong> The equation <em>x</em><sup>2</sup> − 6 = 0 has two roots, <em>x</em> = ±√6, and both are irrational. Hence, no natural number <em>x</em> satisfies <em>x</em><sup>2</sup> − 6 = 0. Therefore, <em>A</em> = ∅.
+          </div>
+          <button class="speak-btn" data-speak="Solution. The equation x squared minus 6 equals 0 has two roots, x equals plus or minus square root of 6, and both are irrational. Hence, no natural number x satisfies x squared minus 6 equals 0. Therefore, A equals the empty set.">🔊 Nghe giải</button>
+        </div>
+      </div>
+
+      <div class="example-block">
+        <div class="flex-row">
+          <div class="example-title">Example 3. Let <em>I</em> = (−1, 4] and <em>J</em> = [2, 6). Find <em>I</em> ∩ <em>J</em> and <em>I</em> ∪ <em>J</em>.</div>
+          <button class="speak-btn" data-speak="Example 3. Let I be the half-open interval from negative 1 to 4, open at negative 1 and closed at 4, and J be the half-open interval from 2 to 6, closed at 2 and open at 6. Find I intersect J and I union J.">🔊 Nghe đề</button>
+        </div>
+        <div class="solution-text flex-row">
+          <div>
+            <strong>Solution:</strong> On a number line, <em>I</em> runs from −1 (excluded) to 4 (included), and <em>J</em> runs from 2 (included) to 6 (excluded). The common part is <em>I</em> ∩ <em>J</em> = [2, 4], and together they cover <em>I</em> ∪ <em>J</em> = (−1, 6).
+          </div>
+          <button class="speak-btn" data-speak="Solution. On a number line, I runs from negative 1, excluded, to 4, included, and J runs from 2, included, to 6, excluded. The common part is I intersect J equals closed interval 2 to 4, and together they cover I union J equals open interval negative 1 to 6.">🔊 Nghe giải</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Worksheet -->
+    <section class="card">
+      <h3>3. Worksheet</h3>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 1.</strong> Let <em>X</em> be the set of countries sharing a land border with Vietnam.<br>
+          a) Give at least two elements of <em>X</em>.<br>
+          b) Give at least two countries that are not elements of <em>X</em>.<br>
+          c) List all the elements of <em>X</em> and represent <em>X</em> using a Venn diagram.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 1. Let X be the set of countries sharing a land border with Vietnam. a) Give at least two elements of X. b) Give at least two countries that are not elements of X. c) List all the elements of X and represent X using a Venn diagram.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 2.</strong> Let <em>a</em> and <em>b</em> be distinct symbols representing individual objects, and let <em>X</em> = {<em>a</em>, <em>b</em>}. For each expression, decide whether the notation is appropriate. If it is a statement, determine whether it is true. Explain the difference between membership and inclusion.<br>
+          a) <em>a</em> ⊆ <em>X</em> &nbsp;&nbsp; b) {<em>a</em>} ⊂ <em>X</em> &nbsp;&nbsp; c) ∅ ⊂ <em>X</em>
+        </div>
+        <button class="speak-btn" data-speak="Exercise 2. Let a and b be distinct symbols representing individual objects, and let X equal the set a, b. For each expression, decide whether the notation is appropriate. If it is a statement, determine whether it is true. Explain the difference between membership and inclusion. a) a is a subset of X. b) The set a is a proper subset of X. c) The empty set is a proper subset of X.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 3.</strong> Describe the following set by a characteristic property of its elements: <em>A</em> = {0, 4, 8, 12, 16}.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 3. Describe the following set by a characteristic property of its elements: A equals the set 0, 4, 8, 12, 16.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 4.</strong> Let <em>A</em> = {2, 5}, <em>B</em> = {5, <em>x</em>}, and <em>C</em> = {2, <em>y</em>}. Find the values of <em>x</em> and <em>y</em> such that <em>A</em> = <em>B</em> = <em>C</em>.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 4. Let A equal the set 2, 5, B equal the set 5, x, and C equal the set 2, y. Find the values of x and y such that A equals B equals C.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 5.</strong> Let <em>U</em> = {1, 2, 3, 4, 5, 6}, <em>A</em> = {1, 2, 3}, and <em>B</em> = {3, 4}. Find <em>A</em> ∪ <em>B</em>, <em>A</em> ∩ <em>B</em>, <em>A</em> \ <em>B</em>, and C<sub><em>U</em></sub><em>A</em>. Draw a Venn diagram.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 5. Let U equal the set 1, 2, 3, 4, 5, 6, A equal the set 1, 2, 3, and B equal the set 3, 4. Find A union B, A intersect B, A minus B, and the complement of A in U. Draw a Venn diagram.">🔊 Nghe</button>
+      </div>
+
+      <div class="exercise-block flex-row">
+        <div>
+          <strong>Exercise 6.</strong> Let <em>I</em> = [−2, 3) and <em>J</em> = (1, 5]. Find <em>I</em> ∪ <em>J</em> and <em>I</em> ∩ <em>J</em>. Describe in words the points that belong to <em>I</em> but not to <em>J</em>.
+        </div>
+        <button class="speak-btn" data-speak="Exercise 6. Let I be the half-open interval from negative 2 to 3, closed at negative 2 and open at 3, and J be the half-open interval from 1 to 5, open at 1 and closed at 5. Find I union J and I intersect J. Describe in words the points that belong to I but not to J.">🔊 Nghe</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentAccent = 'en-US';
+    let availableVoices = [];
+    let currentButton = null;
+
+    function loadVoices() {
+      availableVoices = window.speechSynthesis.getVoices();
+    }
+
+    loadVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setAccent(accent) {
+      currentAccent = accent;
+      document.getElementById('btn-US').classList.toggle('active', accent === 'en-US');
+      document.getElementById('btn-GB').classList.toggle('active', accent === 'en-GB');
+      stopSpeech();
+    }
+
+    function getBestVoice(lang) {
+      if (!availableVoices.length) loadVoices();
+      const exactMatches = availableVoices.filter(v => v.lang.replace('_', '-') === lang);
+      const preferred = exactMatches.find(v =>
+        v.name.includes('Google') ||
+        v.name.includes('Natural') ||
+        v.name.includes('Daniel') ||
+        v.name.includes('Samantha') ||
+        v.name.includes('Microsoft')
+      );
+      return preferred || exactMatches[0] || availableVoices.find(v => v.lang.startsWith('en'));
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      if (currentButton) {
+        currentButton.classList.remove('playing');
+        currentButton = null;
+      }
+    }
+
+    function speakText(text, btn) {
+      stopSpeech();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = currentAccent;
+      utterance.rate = parseFloat(document.getElementById('rateSelect').value) || 0.95;
+
+      const selectedVoice = getBestVoice(currentAccent);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+
+      if (btn) {
+        currentButton = btn;
+        btn.classList.add('playing');
+      }
+
+      utterance.onend = () => {
+        if (currentButton) {
+          currentButton.classList.remove('playing');
+          currentButton = null;
+        }
+      };
+
+      utterance.onerror = () => {
+        if (currentButton) {
+          currentButton.classList.remove('playing');
+          currentButton = null;
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.querySelectorAll('.speak-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-speak');
+        speakText(text, btn);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán Tiếng Anh Lớp 10</title>
+  <title>Toán Lớp 7 - Tài Liệu &amp; Bài Học Tương Tác</title>
   <style>
     :root {
-      --primary: #1e40af;
-      --primary-light: #eff6ff;
-      --accent: #0284c7;
-      --bg: #f8fafc;
+      --bg: #f4f7fb;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
+      --text: #1e293b;
+      --muted: #64748b;
       --border: #e2e8f0;
+      --accent-1: #2563eb;
+      --accent-2: #0d9488;
+      --accent-3: #d97706;
+      --hover: #f8fafc;
     }
 
     * {
@@ -23,122 +24,199 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 32px 16px;
+      line-height: 1.5;
+      padding: 24px 16px 48px;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #1e3a8a, #0284c7);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.15);
+    header {
+      text-align: center;
+      margin-bottom: 28px;
     }
 
-    .hero h1 {
+    header h1 {
       font-size: 1.75rem;
-      margin-bottom: 6px;
+      font-weight: 700;
+      color: #0f172a;
     }
 
-    .hero p {
-      color: #e0f2fe;
-      font-size: 1rem;
+    header p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
     }
 
-    .lesson-card {
+    .three-panels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .three-panels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-1 .panel-header { background: var(--accent-1); }
+    .panel-2 .panel-header { background: var(--accent-2); }
+    .panel-3 .panel-header { background: var(--accent-3); }
+
+    .panel-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .lesson-list {
+      list-style: none;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-item a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .lesson-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+    .lesson-item a:hover {
+      background: var(--hover);
+      border-color: #cbd5e1;
+      transform: translateX(2px);
     }
 
     .lesson-meta {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-
-    .lesson-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .lesson-desc {
-      font-size: 0.95rem;
+      font-size: 0.78rem;
       color: var(--muted);
-    }
-
-    .open-btn {
-      display: inline-block;
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 8px;
       white-space: nowrap;
-      transition: background 0.15s ease;
     }
 
-    .open-btn:hover {
-      background: #1d4ed8;
-    }
-
-    @media (max-width: 600px) {
-      .lesson-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .open-btn {
-        width: 100%;
-        text-align: center;
-      }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="hero">
-      <h1>Toán Tiếng Anh Lớp 10</h1>
-      <p>Danh sách bài học từ vựng, ký hiệu toán học, ví dụ và luyện nghe phát âm (Anh – Mỹ / Anh – Anh)</p>
+    <header>
+      <h1>Toán Lớp 10 - Danh Sách Bài Học Trực tuyến</h1>
+      <p>Chọn bài học bên dưới để mở trang tương tác hoặc tài liệu ôn tập</p>
     </header>
 
-    <main>
-      <div class="lesson-card">
-        <div>
-          <div class="lesson-meta">Chapter 1 · Lesson 1</div>
-          <div class="lesson-title">Propositions (Mệnh đề)</div>
-          <div class="lesson-desc">Từ vựng trọng tâm, ký hiệu logic, ví dụ minh họa, phiếu bài tập và nút nghe phát âm.</div>
-        </div>
-        <a class="open-btn" href="lession1.html">Mở bài học →</a>
-      </div>
-    </main>
+    <main class="three-panels" id="app"></main>
+
+    <footer>
+      Cập nhật bằng cách chỉnh sửa mảng dữ liệu <code>LESSONS_DATA</code> trong file <code>index.html</code>.
+    </footer>
   </div>
+
+  <script>
+    // Chỉnh sửa trực tiếp tên chủ đề, tiêu đề bài và đường dẫn file .html tại đây
+    const LESSONS_DATA = [
+      {
+        id: "panel-1",
+        title: "Khung 1: Đại Số & Hình học",
+        badge: "Chương 1 - 2",
+        lessons: [
+          { name: "Bài 1: Mệnh đề", href: "./lession1.html", tag: "HTML" },
+          { name: "Bài 2: Cộng, trừ, nhân, chia số hữu tỉ", href: "./bai-2-phep-tinh-so-huu-ti.html", tag: "HTML" },
+          { name: "Bài 3: Lũy thừa của một số hữu tỉ", href: "./bai-3-luy-thua.html", tag: "HTML" }
+        ]
+      },
+      {
+        id: "panel-2",
+        title: "Khung 2: Hình Học",
+        badge: "Chương 3 - 4",
+        lessons: [
+          { name: "Bài 1: Hình hộp chữ nhật và hình lập phương", href: "./hinh-hop-chu-nhat.html", tag: "HTML" },
+          { name: "Bài 2: Góc ở vị trí đặc biệt & Tia phân giác", href: "./goc-va-tia-phan-giac.html", tag: "HTML" },
+          { name: "Bài 3: Hai đường thẳng song song", href: "./duong-thang-song-song.html", tag: "HTML" }
+        ]
+      },
+      {
+        id: "panel-3",
+        title: "Khung 3: Thống Kê & Ôn Tập",
+        badge: "Chương 5 & Đề",
+        lessons: [
+          { name: "Bài 1: Thu thập và phân loại dữ liệu", href: "./thu-thap-du-lieu.html", tag: "HTML" },
+          { name: "Bài 2: Biểu đồ hình quạt tròn", href: "./bieu-do-quat-tron.html", tag: "HTML" },
+          { name: "Ôn tập kiểm tra giữa kỳ & cuối kỳ", href: "./on-tap-kiem-tra.html", tag: "HTML" }
+        ]
+      }
+    ];
+
+    const app = document.getElementById("app");
+
+    LESSONS_DATA.forEach((panel, idx) => {
+      const section = document.createElement("section");
+      section.className = `panel panel-${idx + 1}`;
+
+      const itemsHtml = panel.lessons
+        .map(
+          (item) => `
+            <li class="lesson-item">
+              <a href="${item.href}">
+                <span>${item.name}</span>
+                <span class="lesson-meta">${item.tag || "Mở"}</span>
+              </a>
+            </li>
+          `
+        )
+        .join("");
+
+      section.innerHTML = `
+        <div class="panel-header">
+          <span>${panel.title}</span>
+          <span class="panel-badge">${panel.badge}</span>
+        </div>
+        <ul class="lesson-list">${itemsHtml}</ul>
+      `;
+
+      app.appendChild(section);
+    });
+  </script>
 </body>
 </html>
